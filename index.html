@@ -156,4 +156,24 @@ function generateStepByStep(){
   }, 500);
 }
 </script>
+<br><br>
+<div style="background:#111; padding:20px; border-radius:15px; border:2px solid #ff4444;">
+<h3 style="color:white;">🕵️ لعبة: اكتشف الصفحة المزيفة</h3>
+<p style="color:#ccc;">ده مثال تعليمي للحماية - ما فيهو أي مكان تكتب فيهو كلمة سر:</p>
+<p style="color:white;">وصلك الرابط ده في الواتساب، هل هو حقيقي ولا مزيف؟</p>
+<p style="background:#222; padding:10px; color:#ff9900; word-break:break-all;">https://faceb00k-login-free-gift.com</p>
+<button onclick="checkFake(this)" style="padding:10px 15px; background:#00ff00; border-radius:8px; margin:5px;">حقيقي ✅</button>
+<button onclick="checkFake(this)" style="padding:10px 15px; background:#ff4444; border-radius:8px; margin:5px;">مزيف ❌</button>
+<p id="fakeResult" style="color:white; font-weight:bold;"></p>
+</div>
+
+<script>
+function checkFake(btn){
+  if(btn.innerText.includes("مزيف")){
+    document.getElementById("fakeResult").innerText = "صح! ✅ مزيف! شوف العلامات: 1) faceb00k فيها صفرين بدل حرف o 2) فيه كلمة free-gift 3) ما فيه facebook.com الأصلي";
+  } else {
+    document.getElementById("fakeResult").innerText = "غلط! ❌ دي صفحة مزيفة، و لو كتبت فيها كلمة سرك كان اتسرقت!";
+  }
+}
+</script>
 </html>
