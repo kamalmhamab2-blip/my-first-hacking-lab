@@ -126,4 +126,34 @@ function addScore(n){
 <a href="https://www.facebook.com" style="background:#1877F2; color:white; padding:10px 20px; border-radius:10px; text-decoration:none; font-weight:bold;">تابعني في فيسبوك</a>
 </div>
 </div>
+<br><br>
+<div style="background:#111; padding:20px; border-radius:15px; border:2px solid #00ff00;">
+<h3 style="color:white;">🧪 المعمل التجريبي: كيف بتتولد كلمة السر؟</h3>
+<p style="color:#ccc;">دوس الزر و شوف الكمبيوتر كيف بيختار كل حرف عشوائيا:</p>
+<button onclick="generateStepByStep()" style="padding:12px 20px; background:#00ff00; font-weight:bold; border-radius:10px;">ولّد قدام عيني 👀</button>
+<p id="labResult" style="color:#00ff00; font-size:24px; font-weight:bold; word-break:break-all; min-height:40px;">........</p>
+<p id="labExplain" style="color:white; font-size:14px; line-height:1.8;"></p>
+</div>
+
+<script>
+function generateStepByStep(){
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+  var result = "";
+  var i = 0;
+  document.getElementById("labExplain").innerText = "الكمبيوتر عندو صندوق فيهو 68 حرف و رمز...";
+  var timer = setInterval(function(){
+    if(i >= 12){
+      clearInterval(timer);
+      document.getElementById("labExplain").innerText = "خلاص! اختار 12 حرف عشوائيا، واحد واحد. عشان كده مستحيل تتوقعها، لانو في " + Math.pow(68,12).toLocaleString() + " احتمال!";
+      return;
+    }
+    var randomIndex = Math.floor(Math.random() * chars.length);
+    var picked = chars[randomIndex];
+    result += picked;
+    document.getElementById("labResult").innerText = result;
+    document.getElementById("labExplain").innerText = "الخطوة " + (i+1) + ": الكمبيوتر اختار رقم عشوائي " + randomIndex + " و طلع الحرف: " + picked;
+    i++;
+  }, 500);
+}
+</script>
 </html>
