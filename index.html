@@ -33,4 +33,18 @@ a{color:#00ff00;text-decoration:none}
 <a class="btn" href="https://github.com/kamalmhamab2-blip/my-first-hacking-lab">شوف الكود على GitHub ↗</a>
 <p style="margin-top:30px;color:#666">Made by Antsar AlFath 💚</p>
 </body>
+<br><br>
+<button onclick="makePassword()" style="padding:15px 25px; background:#00ff00; font-weight:bold; border-radius:10px; font-size:18px;">جرب توليد كلمة سر 🔑</button>
+<p id="passResult" style="color:#00ff00; font-weight:bold; font-size:20px;"></p>
+
+<script>
+function makePassword(){
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+  var pass = "";
+  for(var i=0; i<16; i++){
+    pass += chars[Math.floor(Math.random()*chars.length)];
+  }
+  document.getElementById("passResult").innerText = "كلمة السر حقتك: " + pass;
+}
+</script>
 </html>
